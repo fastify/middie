@@ -161,7 +161,7 @@ function fastifyMiddie (fastify, options, next) {
 }
 
 module.exports = fp(fastifyMiddie, {
-  fastify: '5.x',
+  fastify: '6.x',
   name: '@fastify/middie'
 })
 module.exports.default = fastifyMiddie

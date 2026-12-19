@@ -63,7 +63,7 @@
     "c8": "^12.0.0",
     "cors": "^2.8.5",
     "eslint": "^9.17.0",
-    "fastify": "^5.0.0",
+    "fastify": "^6.0.0-alpha.6",
     "helmet": "^8.0.0",
     "neostandard": "^0.13.0",
     "serve-static": "^2.2.0",
@@ -71,7 +71,7 @@
   },
   "dependencies": {
     "@fastify/error": "^5.0.0",
-    "fastify-plugin": "^6.0.0",
+    "fastify-plugin": "^7.0.0-rc.0",
     "find-my-way": "^9.5.0",
     "path-to-regexp": "^9.0.0",
     "reusify": "^1.0.4"

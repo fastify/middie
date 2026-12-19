@@ -580,6 +580,30 @@ test('should reject truncated percent-encoded sequences with 400 error', t => {
   instance.run(req, res)
 })
 
+test('should fold the case of an alternative path when the router is case-insensitive', t => {
+  t.plan(3)
+
+  // A null option is matched both ways. With the semicolon delimiter the path
+  // is `/SECRET`, which does not match the mount path; without it the path is
+  // `/SECRET;v1/rest`, which matches once its case is folded.
+  const instance = middie(function (err, req) {
+    t.assert.ifError(err)
+    t.assert.strictEqual(req.url, '/SECRET;v1/rest')
+  }, { useSemicolonDelimiter: null, caseSensitive: false })
+
+  instance.use('/secret;v1', function (req, _res, next) {
+    t.assert.strictEqual(req.url, '/rest')
+    next()
+  })
+
+  const req = {
+    url: '/SECRET;v1/rest'
+  }
+  const res = {}
+
+  instance.run(req, res)
+})
+
 test('should handle valid percent-encoded paths normally', t => {
   t.plan(3)
 
