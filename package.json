@@ -1,6 +1,6 @@
 {
   "name": "@fastify/middie",
-  "version": "9.4.0",
+  "version": "10.0.0",
   "description": "Middleware engine for Fastify",
   "main": "index.js",
   "type": "commonjs",
