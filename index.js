@@ -175,6 +175,11 @@ function isMiddleware (arg) {
   return typeof arg === 'function'
 }
 
+// A path-to-regexp parameter or wildcard, e.g. `:id`, `*rest` or `:"my id"`
+const PARAM = '[:*](?:[$_\\p{ID_Start}][$\\u200c\\u200d\\p{ID_Continue}]*|"(?:[^"\\\\]|\\\\.)*")'
+const LEADING_PARAM = new RegExp('^' + PARAM, 'u')
+const TRAILING_PARAM = new RegExp('(?:^|[^\\\\])' + PARAM + '$', 'u')
+
 function joinPrefix (prefix, path) {
   // Match Fastify's route join without changing intentional duplicate slashes.
   if ((path === '/' && prefix.length > 0) || (path[0] === '/' && prefix.endsWith('/'))) {
@@ -185,7 +190,14 @@ function joinPrefix (prefix, path) {
     // (`/api` + `secret` => `/apisecret`) and never match a slash-led route.
     // Fastify serves a route with no leading slash at exactly that glued
     // path, though, so mount both spellings.
-    return prefix.length > 0 ? [prefix + '/' + path, prefix + path] : '/' + path
+    if (prefix.length === 0) {
+      return '/' + path
+    }
+    // Fastify reads a parameter glued to a parameter (`/:tenant` + `:id`) as
+    // a single one, a spelling path-to-regexp rejects.
+    const param = TRAILING_PARAM.test(prefix) ? LEADING_PARAM.exec(path) : null
+    const glued = param === null ? path : path.slice(param[0].length)
+    return [prefix + '/' + path, prefix + glued]
   }
   return prefix + path
 }
